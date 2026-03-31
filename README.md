@@ -2,6 +2,8 @@
 
 Standalone focused preview demo for Cai Xukun video-silhouette driven text reflow inside a model-style chat bubble.
 
+[![Pretext Motion Bubble Preview](docs/assets/pretext-motion-bubble-preview.gif)](docs/assets/pretext-motion-bubble-preview.mov)
+
 ## What it does
 
 - Prepares a long body of text once with `@chenglou/pretext`
