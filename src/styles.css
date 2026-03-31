@@ -53,68 +53,15 @@ body::before {
 
 .shell {
   min-height: 100vh;
-  width: min(1200px, calc(100% - 32px));
+  width: min(980px, calc(100% - 32px));
   margin: 0 auto;
   padding: 40px 0 72px;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-  gap: 24px;
-  align-items: start;
-  margin-bottom: 28px;
-}
-
-.hero-copy h1 {
-  margin: 10px 0 12px;
-  font: 650 clamp(36px, 6vw, 60px) / 0.95 "SF Pro Display", "PingFang SC", sans-serif;
-  letter-spacing: -0.05em;
-  color: rgba(23, 37, 53, 0.98);
-  max-width: 10ch;
-}
-
-.hero-body {
-  margin: 0;
-  max-width: 58ch;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-.hero-meta {
-  display: grid;
-  gap: 12px;
-  justify-items: end;
-}
-
-.chip-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-
-.info-chip {
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
-  border: 1px solid rgba(70, 98, 124, 0.12);
-  color: rgba(37, 61, 83, 0.86);
-  font-size: 12px;
-  box-shadow: 0 10px 24px rgba(92, 118, 144, 0.08);
-}
-
-.preview-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 24px;
 }
 
 .chat {
   width: 100%;
   margin: 0;
-  padding: 28px;
+  padding: 22px;
   border: 1px solid var(--card-border);
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.68);
@@ -122,45 +69,6 @@ body::before {
   box-shadow:
     0 24px 80px rgba(74, 102, 128, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.82);
-}
-
-.sidebar {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-}
-
-.info-panel {
-  width: 100%;
-  padding: 16px 18px;
-  border-radius: 22px;
-  border: 1px solid rgba(70, 98, 124, 0.12);
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow:
-    0 16px 40px rgba(92, 118, 144, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
-}
-
-.info-panel-label {
-  margin: 0 0 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 11px;
-  color: rgba(70, 98, 124, 0.68);
-}
-
-.info-list {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 10px;
-  color: rgba(53, 76, 98, 0.84);
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.strong-list {
-  color: rgba(33, 55, 77, 0.92);
 }
 
 .chat-header,
@@ -198,7 +106,7 @@ body::before {
   margin: 0;
 }
 
-.chat-header h2 {
+.chat-header h1 {
   font: 600 clamp(28px, 5vw, 44px) / 0.98 "SF Pro Display", "PingFang SC", sans-serif;
   letter-spacing: -0.04em;
 }
@@ -216,10 +124,6 @@ body::before {
 .message {
   gap: 14px;
   align-items: flex-start;
-}
-
-.message + .message {
-  margin-top: 22px;
 }
 
 .avatar {
@@ -270,14 +174,6 @@ body::before {
   margin-bottom: 18px;
 }
 
-.assistant-summary {
-  margin: 0 0 18px;
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.6;
-  max-width: 62ch;
-}
-
 .bubble-title {
   margin-top: 4px;
   font-size: 16px;
@@ -312,6 +208,7 @@ body::before {
     0 16px 36px rgba(92, 118, 144, 0.12);
   overflow: hidden;
   position: relative;
+  margin-top: 2px;
 }
 
 .reflow-stage {
@@ -356,7 +253,7 @@ body::before {
 
 .bubble-foot {
   gap: 18px;
-  margin-top: 18px;
+  margin-top: 14px;
   flex-wrap: wrap;
 }
 
@@ -399,17 +296,8 @@ body::before {
 
 @media (max-width: 720px) {
   .shell {
-    width: calc(100% - 24px);
+    width: calc(100% - 20px);
     padding: 20px 0 40px;
-  }
-
-  .hero,
-  .preview-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-meta {
-    justify-items: stretch;
   }
 
   .chat {

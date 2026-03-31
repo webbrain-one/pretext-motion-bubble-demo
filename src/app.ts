@@ -29,98 +29,46 @@ document.documentElement.style.setProperty('--stage-min-height', `${DEMO_CONFIG.
 
 app.innerHTML = `
   <main class="shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">${DEMO_CONFIG.copy.eyebrow}</p>
-        <h1>${DEMO_CONFIG.copy.heroTitle}</h1>
-        <p class="hero-body">${DEMO_CONFIG.copy.heroBody}</p>
-        <div class="chip-row">
-          ${DEMO_CONFIG.copy.capabilityBullets
-            .map(item => `<span class="info-chip">${item}</span>`)
-            .join('')}
+    <section class="chat">
+      <div class="chat-header">
+        <div>
+          <p class="eyebrow">Skill Prototype</p>
+          <h1>Pretext Motion Bubble</h1>
         </div>
-      </div>
-      <div class="hero-meta">
         <div class="status-pill" id="mode-pill">Booting</div>
-        <div class="info-panel">
-          <p class="info-panel-label">${DEMO_CONFIG.preview.stageLabel}</p>
-          <ul class="info-list">
-            ${DEMO_CONFIG.preview.notes.map(item => `<li>${item}</li>`).join('')}
-          </ul>
-        </div>
       </div>
-    </section>
 
-    <section class="preview-grid">
-      <section class="chat">
-        <div class="chat-header">
-          <div>
-            <p class="eyebrow">Skill Prototype</p>
-            <h2>Pretext Motion Bubble</h2>
-          </div>
-        </div>
-
-        <article class="message user-message">
-          <div class="avatar user-avatar">U</div>
-          <div class="bubble user-bubble">
-            ${DEMO_CONFIG.prompt}
-          </div>
-        </article>
-
-        <article class="message assistant-message">
-          <div class="avatar assistant-avatar">A</div>
-          <div class="bubble assistant-bubble">
-            <div class="bubble-head">
-              <div>
-                <p class="bubble-label">assistant</p>
-                <p class="bubble-title">${DEMO_CONFIG.copy.title}</p>
-              </div>
-              <div class="stream-indicator">
-                <span class="stream-dot"></span>
-                <span id="status-text">Preparing text metrics…</span>
-              </div>
+      <article class="message assistant-message">
+        <div class="avatar assistant-avatar">A</div>
+        <div class="bubble assistant-bubble">
+          <div class="bubble-head">
+            <div>
+              <p class="bubble-label">assistant</p>
+              <p class="bubble-title">${DEMO_CONFIG.copy.title}</p>
             </div>
-
-            <p class="assistant-summary">${DEMO_CONFIG.copy.subtitle}</p>
-
-            <div class="reflow-frame">
-              <div class="reflow-stage" id="reflow-stage">
-                <canvas class="subject-canvas" id="subject-canvas"></canvas>
-                <div class="line-layer" id="line-layer"></div>
-              </div>
-            </div>
-
-            <div class="bubble-foot">
-              <div class="stats-grid">
-                <div class="stat-chip"><span class="stat-key">mode</span><span class="stat-value" id="stat-mode">booting</span></div>
-                <div class="stat-chip"><span class="stat-key">lines</span><span class="stat-value" id="stat-lines">0</span></div>
-                <div class="stat-chip"><span class="stat-key">reflow</span><span class="stat-value" id="stat-reflow">0ms</span></div>
-                <div class="stat-chip"><span class="stat-key">source</span><span class="stat-value">${DEMO_CONFIG.asset.label}</span></div>
-              </div>
+            <div class="stream-indicator">
+              <span class="stream-dot"></span>
+              <span id="status-text">Preparing text metrics…</span>
             </div>
           </div>
-        </article>
-      </section>
 
-      <aside class="sidebar">
-        <div class="info-panel sidebar-panel">
-          <p class="info-panel-label">What This Proves</p>
-          <ul class="info-list strong-list">
-            <li>视频主体可以直接成为正文排版的动态障碍物。</li>
-            <li>文字每一帧都在重新分配行内可用空间。</li>
-            <li>这套引擎之后可以接到真实消息气泡渲染层。</li>
-          </ul>
-        </div>
+          <div class="reflow-frame">
+            <div class="reflow-stage" id="reflow-stage">
+              <canvas class="subject-canvas" id="subject-canvas"></canvas>
+              <div class="line-layer" id="line-layer"></div>
+            </div>
+          </div>
 
-        <div class="info-panel sidebar-panel">
-          <p class="info-panel-label">Next Track</p>
-          <ul class="info-list">
-            <li>把当前 reflow engine 抽成独立模块。</li>
-            <li>在你的项目里只对指定 agent 助手启用特殊消息渲染。</li>
-            <li>保留普通 bubble 作为失败回退。</li>
-          </ul>
+          <div class="bubble-foot">
+            <div class="stats-grid">
+              <div class="stat-chip"><span class="stat-key">mode</span><span class="stat-value" id="stat-mode">booting</span></div>
+              <div class="stat-chip"><span class="stat-key">lines</span><span class="stat-value" id="stat-lines">0</span></div>
+              <div class="stat-chip"><span class="stat-key">reflow</span><span class="stat-value" id="stat-reflow">0ms</span></div>
+              <div class="stat-chip"><span class="stat-key">source</span><span class="stat-value">${DEMO_CONFIG.asset.label}</span></div>
+            </div>
+          </div>
         </div>
-      </aside>
+      </article>
     </section>
   </main>
 `
@@ -218,11 +166,12 @@ function layoutBody(
   frameRect: FrameRect,
 ): PositionedLine[] {
   let cursor: LayoutCursor = { segmentIndex: 0, graphemeIndex: 0 }
-  let lineTop = DEMO_CONFIG.stage.paddingTop
+  let lineTop = frameRect.top
   let exhausted = false
   const lines: PositionedLine[] = []
+  const layoutBottom = frameRect.top + frameRect.height
 
-  while (lineTop + DEMO_CONFIG.typography.lineHeight <= height - DEMO_CONFIG.stage.paddingBottom && !exhausted) {
+  while (lineTop + DEMO_CONFIG.typography.lineHeight <= layoutBottom && !exhausted) {
     const blocked = intervalsForBand(
       {
         width: DEMO_CONFIG.video.maskWidth,
@@ -335,7 +284,7 @@ function computeVideoFrameRect(width: number, height: number): FrameRect {
 
   return {
     left: Math.round((width - frameWidth) * 0.5 + (width * DEMO_CONFIG.video.offsetX)),
-    top: Math.round((height - frameHeight) * 0.5 + (height * DEMO_CONFIG.video.offsetY)),
+    top: Math.round(Math.max(DEMO_CONFIG.stage.paddingTop, ((height - frameHeight) * 0.5) + (height * DEMO_CONFIG.video.offsetY))),
     width: Math.round(frameWidth),
     height: Math.round(frameHeight),
   }

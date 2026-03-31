@@ -1,6 +1,6 @@
 # Pretext Motion Bubble Demo
 
-Standalone preview demo for Cai Xukun video-silhouette driven text reflow inside a model-style chat bubble.
+Standalone focused preview demo for Cai Xukun video-silhouette driven text reflow inside a model-style chat bubble.
 
 ## What it does
 
@@ -9,7 +9,7 @@ Standalone preview demo for Cai Xukun video-silhouette driven text reflow inside
 - Extracts the dark subject silhouette from each video frame
 - Recomputes available text slots for each line on every frame
 - Uses `layoutNextLine()` to flow text around the moving obstacle in real time
-- Wraps the effect in a polished preview shell so it is easy to demo and share
+- Wraps the effect in a focused preview shell so the reflow effect is easy to demo and share
 
 ## Run
 
