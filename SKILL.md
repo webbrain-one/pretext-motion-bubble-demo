@@ -16,10 +16,10 @@ This skill is for standalone preview demos where text must re-layout around an a
 
 ## First Pass Workflow
 
-1. Put demo-wide knobs in [`src/core/demoConfig.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/core/demoConfig.ts).
-2. Compute blocked horizontal intervals per line band with [`src/core/textFlow.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/core/textFlow.ts).
-3. Extract a per-frame subject mask with [`src/core/videoMask.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/core/videoMask.ts).
-4. Feed each remaining slot into `layoutNextLine()` from [`src/app.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/app.ts).
+1. Put demo-wide knobs in [`src/core/demoConfig.ts`](src/core/demoConfig.ts).
+2. Compute blocked horizontal intervals per line band with [`src/core/textFlow.ts`](src/core/textFlow.ts).
+3. Extract a per-frame subject mask with [`src/core/videoMask.ts`](src/core/videoMask.ts).
+4. Feed each remaining slot into `layoutNextLine()` from [`src/app.ts`](src/app.ts).
 5. Render the positioned lines inside a focused preview shell and start the local preview server.
 
 ## Extension Rules
@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-Then open `http://127.0.0.1:4173/`.
+Then open the local URL printed by Vite.
 
 For LAN preview:
 

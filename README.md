@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:4173/`.
+Open the local URL printed by Vite.
 
 ## LAN Access
 
@@ -37,11 +37,11 @@ npm run build
 
 ## Important Files
 
-- [`src/core/demoConfig.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/core/demoConfig.ts): clip source, crop, mask thresholds, stage geometry, and typography
-- [`src/core/textFlow.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/core/textFlow.ts): obstacle-band intersection and slot carving
-- [`src/core/videoMask.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/core/videoMask.ts): video-frame luminance mask extraction and band interval calculation
-- [`src/app.ts`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/src/app.ts): `prepareWithSegments()` plus `layoutNextLine()` driven reflow loop and video silhouette rendering
-- [`SKILL.md`](/Volumes/exdata/01嘉和美康/0gittea/skill/str/SKILL.md): skill entry point
+- [`src/core/demoConfig.ts`](src/core/demoConfig.ts): clip source, crop, mask thresholds, stage geometry, and typography
+- [`src/core/textFlow.ts`](src/core/textFlow.ts): obstacle-band intersection and slot carving
+- [`src/core/videoMask.ts`](src/core/videoMask.ts): video-frame luminance mask extraction and band interval calculation
+- [`src/app.ts`](src/app.ts): `prepareWithSegments()` plus `layoutNextLine()` driven reflow loop and video silhouette rendering
+- [`SKILL.md`](SKILL.md): skill entry point
 
 ## Notes
 
