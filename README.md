@@ -50,3 +50,12 @@ npm run build
 - The key effect is layout motion, not character art.
 - The current obstacle is the extracted silhouette of the vendored Cai Xukun clip, not an abstract orb.
 - This repo currently targets standalone preview first. Real assistant-bubble integration is intentionally deferred into the plan documents.
+
+## Acknowledgements
+
+- 特别鸣谢：linuxdo社区：学AI，上L站！真诚、友善、团结、专业，共建你我引以为荣之社区。https://linux.do/
+- pretext项目：https://github.com/chenglou/pretext
+
+## Disclaimer
+
+视频素材及文字仅供展示效果 demo，不涉及人身攻击及特殊含义。
