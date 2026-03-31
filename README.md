@@ -55,6 +55,7 @@ npm run build
 
 - 特别鸣谢：linuxdo社区：学AI，上L站！真诚、友善、团结、专业，共建你我引以为荣之社区。https://linux.do/
 - pretext项目：https://github.com/chenglou/pretext
+- 特别致歉：AionUi项目，因为想让ta，率先打上篮球🏀~ https://github.com/iOfficeAI/AionUi
 
 ## Disclaimer
 
