@@ -1,3 +1,5 @@
+
+
 # Pretext Motion Bubble Demo
 
 Standalone focused preview demo for Cai Xukun video-silhouette driven text reflow inside a model-style chat bubble.
@@ -43,6 +45,7 @@ npm run build
 - [`src/core/textFlow.ts`](src/core/textFlow.ts): obstacle-band intersection and slot carving
 - [`src/core/videoMask.ts`](src/core/videoMask.ts): video-frame luminance mask extraction and band interval calculation
 - [`src/app.ts`](src/app.ts): `prepareWithSegments()` plus `layoutNextLine()` driven reflow loop and video silhouette rendering
+- [`src/styles.css`](src/styles.css): visual theme, chat-bubble layout, and typography overrides
 - [`SKILL.md`](SKILL.md): skill entry point
 
 ## Notes
